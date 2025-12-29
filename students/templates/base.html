@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Dashboard{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .sidebar {
+            height: 100vh;
+            width: 220px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: #343a40;
+            color: white;
+            padding-top: 20px;
+        }
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 12px;
+            text-decoration: none;
+        }
+        .sidebar a:hover {
+            background: #495057;
+        }
+        .content {
+            margin-left: 230px;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h4 class="text-center">SMS</h4>
+        {% block sidebar %}
+            <!-- Sidebar -->
+        <!-- <div class="col-md-3 col-lg-2 bg-light p-3 shadow-sm">  -->
+        {% if request.user.is_student %}
+        <h5 class="mb-3">Student Menu</h5>
+        <ul class="nav flex-column">
+        <a href="{% url 'student_home' %}">HOME</a>
+        <li class="nav-item"><a class="nav-link" href="{% url 'my_courses' %}">📘 My Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'my_subjects' %}">📚 Subjects</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'assignments' %}">📝 Assignments</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'grades' %}">📊 Grades</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'attendance' %}">📅 Attendance</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'profile' %}">⚙️ Profile</a></li> 
+        <li class="nav-item"><a class="nav-link" href="{% url 'medical_reports' %}"> medical reports</a></li>
+ 
+
+        {% elif request.user.is_faculty %}
+        <li class="nav-item"><a class="nav-link" href="{% url 'manage_courses' %}">📘 My Courses</a></li>
+        <a href="{% url 'upload_assignments' %}">📝 Upload Assignments</a>
+        <a href="{% url 'student_grades' %}">📊 Student Grades</a>
+        <a href="{% url 'attendance_records' %}">📅 Attendance Records</a>
+        <a href="{% url 'faculty_profile' %}">⚙️ Profile</a>
+        <a href="{% url 'add_course' %}">📘Add Course</a>
+        <a href="{% url 'add_subject' %}">Add Subject</a>
+        <a href="{% url 'announcements' %}">📢Event Announcement </a>
+        <a href="{% url 'update_performance' %}">📊 Academic Performance</a>
+        <a href="{% url 'bulk_upload_attendance' %}">📂 Bulk Attendance Upload</a>
+ {% endif %}
+</div>
+      </ul>
+    </div>
+        {% endblock %}
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+        <nav class="navbar navbar-light bg-light mb-3">
+            <span class="navbar-text">
+                Logged in as <strong>{{ request.user.username }}</strong>
+            </span>
+            <a href="{% url 'logout' %}" class="btn btn-danger btn-sm">Logout</a>
+        </nav>
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
